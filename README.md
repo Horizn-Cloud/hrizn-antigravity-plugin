@@ -1,5 +1,7 @@
 # Hrizn for Google Antigravity
 
+![Google Antigravity](assets/antigravity.svg)
+
 Connect Google Antigravity to Hrizn's hosted Model Context Protocol server for
 live dealership inventory, dealer context, content, IdeaCloud research,
 compliance, reviews, social workflows, and local market intelligence.
