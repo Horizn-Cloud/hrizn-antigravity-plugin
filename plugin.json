@@ -1,0 +1,5 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "hrizn",
+  "description": "Connect Antigravity to dealership inventory, content, reviews, social workflows, and local market intelligence in Hrizn."
+}
