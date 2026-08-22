@@ -35,10 +35,11 @@ Pick the product you use. You can install both.
 
 ### Gemini CLI
 
-From the gallery (after this repo is indexed) or directly from GitHub:
+Install straight from GitHub. Use the full URL — `gemini extensions install`
+takes a git URL or a local path, not an `owner/repo` shorthand:
 
 ```bash
-gemini extensions install Horizn-Cloud/hrizn-antigravity-plugin
+gemini extensions install https://github.com/Horizn-Cloud/hrizn-antigravity-plugin
 ```
 
 From a local clone:
@@ -54,8 +55,7 @@ Confirm it loaded:
 gemini extensions list
 ```
 
-The Gemini CLI gallery finds public repos with the `gemini-cli-extension` topic
-and a root `gemini-extension.json`. This repository is set up for that.
+You should see `hrizn` with one MCP server and the `hrizn-mcp` skill.
 
 ### Google Antigravity (IDE or CLI)
 
@@ -100,19 +100,23 @@ Use `serverUrl` here — not `url` or `httpUrl`. Gemini CLI uses `httpUrl` in
 
 ### Gemini CLI
 
-Start a session and authenticate when prompted:
+Authentication happens inside a session, not from a shell subcommand. Start
+Gemini and run the `/mcp auth` slash command:
 
 ```bash
 gemini
 ```
 
-If the extension is installed but not logged in:
-
-```bash
-gemini mcp login hrizn
+```text
+/mcp auth hrizn
 ```
 
-Complete Hrizn sign-in in the browser.
+Your browser opens for Hrizn sign-in. When it completes, Gemini CLI restarts the
+server and the Hrizn tools appear. Run `/mcp` any time to see connection status,
+and `/mcp auth hrizn` again if your session expires.
+
+If the browser does not open, restart with `gemini -d` — debug mode prints the
+full authorization URL so you can paste it yourself.
 
 ### Antigravity
 
@@ -146,7 +150,8 @@ first. That is expected.
 | `mcp_grant_required` or no tools | Save a dealership on **MCP** in Hrizn, then authenticate again. |
 | OAuth page, then still no tools | Confirm the grant is saved for the **same** Hrizn user you signed in as. |
 | Antigravity has no Authenticate button | Confirm `mcp_config.json` uses `serverUrl` and has no placeholder client id or API key. |
-| Gemini CLI does not list the extension | Re-run `gemini extensions install Horizn-Cloud/hrizn-antigravity-plugin`. Gallery listing can take a day after the GitHub topic is added. |
+| `Install source not found.` | Pass the full URL: `gemini extensions install https://github.com/Horizn-Cloud/hrizn-antigravity-plugin`. The `owner/repo` shorthand is not accepted. |
+| Gemini CLI installed it but shows no Hrizn tools | Run `/mcp auth hrizn` inside a `gemini` session, then `/mcp` to confirm it is connected. |
 | Market or social writes denied | Those need **Unlimited** on the granted rooftop. Reads still work on Teams+ with API Access. |
 | A write asks for approval | Approve only after you review the proposed change. |
 

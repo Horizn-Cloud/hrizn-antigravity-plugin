@@ -1,6 +1,6 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "hrizn",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Connect Gemini CLI and Antigravity to Hrizn dealership inventory, content, reviews, social workflows, and local market intelligence."
 }

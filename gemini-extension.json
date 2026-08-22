@@ -1,12 +1,13 @@
 {
   "name": "hrizn",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Dealership inventory, content, and market tools",
   "mcpServers": {
     "hrizn": {
       "httpUrl": "https://mcp.app.hrizn.io/mcp",
       "oauth": {
-        "enabled": true
+        "enabled": true,
+        "scopes": ["mcp:access", "offline_access"]
       }
     }
   }
