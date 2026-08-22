@@ -1,23 +1,65 @@
-# Hrizn for Google Antigravity
+# Hrizn for Gemini CLI and Google Antigravity
 
 ![Google Antigravity](assets/antigravity.svg)
 
-Connect Google Antigravity to Hrizn's hosted Model Context Protocol server for
-live dealership inventory, dealer context, content, IdeaCloud research,
-compliance, reviews, social workflows, and local market intelligence.
+Talk to your Hrizn dealership data from **Gemini CLI** or **Google Antigravity**.
+After a one-time sign-in, you can ask about live inventory, published content,
+IdeaCloud research, OEM ad compliance, reviews, social posts, and local market
+pricing — without leaving the agent you already use.
 
-## Before installation
+**MCP URL:** `https://mcp.app.hrizn.io/mcp`
+
+You do not need an API key. Both products use OAuth. Hrizn registers the client
+automatically (Dynamic Client Registration).
+
+---
+
+## 1. Save a dealership grant first
+
+Do this once in Hrizn. Skipping it is the most common “no tools” failure.
 
 1. Sign in at [app.hrizn.io](https://app.hrizn.io).
 2. Open **MCP** in the left navigation.
-3. Select at least one dealership and save the grant.
+3. Select at least one dealership and **Save**.
 
-Granted dealerships need Teams or higher with API Access. Market Maker tools
-and Social Hub write tools can require additional entitlements.
+Granted rooftops need **Teams or higher with API Access**. Hrizn Market Maker
+and Social Hub publishing need **Unlimited** on that grant.
 
-## Install with Antigravity CLI
+Full product guide: [Hrizn MCP](https://api-docs.hrizn.io/guides/hrizn-mcp).
 
-Clone the plugin, then install its root folder:
+---
+
+## 2. Install
+
+Pick the product you use. You can install both.
+
+### Gemini CLI
+
+From the gallery (after this repo is indexed) or directly from GitHub:
+
+```bash
+gemini extensions install Horizn-Cloud/hrizn-antigravity-plugin
+```
+
+From a local clone:
+
+```bash
+git clone https://github.com/Horizn-Cloud/hrizn-antigravity-plugin.git
+gemini extensions install ./hrizn-antigravity-plugin
+```
+
+Confirm it loaded:
+
+```bash
+gemini extensions list
+```
+
+The Gemini CLI gallery finds public repos with the `gemini-cli-extension` topic
+and a root `gemini-extension.json`. This repository is set up for that.
+
+### Google Antigravity (IDE or CLI)
+
+**Antigravity CLI** (recommended):
 
 ```bash
 git clone https://github.com/Horizn-Cloud/hrizn-antigravity-plugin.git
@@ -25,69 +67,92 @@ agy plugin install ./hrizn-antigravity-plugin
 agy plugin list
 ```
 
-## Install manually
+**Antigravity IDE / Antigravity 2.0** — copy the whole folder (keep
+`plugin.json`, `mcp_config.json`, and `skills/` together):
 
-For Antigravity IDE or Antigravity 2.0, copy the entire cloned folder to one of
-these locations:
+| Where it should live | Path |
+| --- | --- |
+| All workspaces | `~/.gemini/config/plugins/hrizn/` |
+| This workspace only | `.agents/plugins/hrizn/` or `_agents/plugins/hrizn/` |
+| Antigravity CLI (if not using `agy plugin install`) | `~/.gemini/antigravity-cli/plugins/hrizn/` |
 
-- Global: `~/.gemini/config/plugins/hrizn/`
-- Workspace: `.agents/plugins/hrizn/` or `_agents/plugins/hrizn/`
+Restart Antigravity after copying.
 
-For Antigravity CLI's global staged plugins, use
-`~/.gemini/antigravity-cli/plugins/hrizn/`. Prefer `agy plugin install` so the
-CLI performs the staging.
+**Or add the server by hand** in Settings → MCP Servers → View raw config
+(`~/.gemini/config/mcp_config.json` or `.agents/mcp_config.json`):
 
-Keep `plugin.json`, `mcp_config.json`, and `skills/` together in the destination
-folder.
-
-## Authenticate
-
-The plugin configures Hrizn as a remote Streamable HTTP MCP server:
-
-```text
-https://mcp.app.hrizn.io/mcp
+```json
+{
+  "mcpServers": {
+    "hrizn": {
+      "serverUrl": "https://mcp.app.hrizn.io/mcp"
+    }
+  }
+}
 ```
 
-No API key or OAuth client credentials belong in the plugin. Hrizn supports
-Dynamic Client Registration, so Antigravity starts OAuth automatically.
+Use `serverUrl` here — not `url` or `httpUrl`. Gemini CLI uses `httpUrl` in
+`gemini-extension.json`; Antigravity uses `serverUrl` in `mcp_config.json`.
 
-In Antigravity:
+---
 
-1. Open **Settings**.
-2. Choose **Customizations**.
-3. Find Hrizn under **Installed MCP Servers** and click **Authenticate**.
-4. Complete Hrizn sign-in in the browser, copy the authorization code when
-   prompted, and submit it in Antigravity.
+## 3. Sign in (OAuth)
 
-Antigravity stores and refreshes the resulting tokens locally.
+### Gemini CLI
 
-## Permissions
+Start a session and authenticate when prompted:
 
-Antigravity defaults unconfigured MCP tools to **Ask**. Keep approval enabled
-for write and delete tools. If desired, allow individual read tools or use
-`mcp(hrizn/*)` only after reviewing the tools available to your Hrizn account.
+```bash
+gemini
+```
 
-## Example requests
+If the extension is installed but not logged in:
 
-- "Which rooftops am I connected to? Brief me on lot aging for the primary
-  store."
-- "Find 2024–2025 RAV4s under $40,000 and outline a landing page from dealer
-  context."
-- "Check this ad copy for OEM compliance; don't apply fixes until I confirm."
-- "Draft replies to unanswered one- and two-star reviews and publish only what
-  I approve."
-- "Compare local days supply and flag price-cut candidates for 90-day trucks."
+```bash
+gemini mcp login hrizn
+```
+
+Complete Hrizn sign-in in the browser.
+
+### Antigravity
+
+1. Open **Settings → Customizations** (IDE) or run `/mcp` (CLI).
+2. Find **hrizn** in installed MCP servers.
+3. Click **Authenticate**.
+4. Sign in at Hrizn in the browser. If Antigravity asks for an authorization
+   code, paste it back into the app.
+
+Tokens stay on your machine and refresh automatically.
+
+---
+
+## 4. Try it
+
+- “Which rooftops am I connected to? Brief me on lot aging for the primary store.”
+- “Find 2024–2025 RAV4s under $40,000 and outline a landing page from dealer context.”
+- “Check this ad copy for OEM compliance. Don’t apply fixes until I confirm.”
+- “Draft replies to unanswered one- and two-star reviews and publish only what I approve.”
+- “Compare local days supply and flag price-cut candidates for 90-day trucks.”
+
+Writes (publish, delete, review replies, social posts) ask for confirmation
+first. That is expected.
+
+---
 
 ## Troubleshooting
 
-- **Grant required:** Save at least one dealership on the Hrizn MCP page, then
-  authenticate again.
-- **Authenticate is missing:** Confirm `mcp_config.json` uses `serverUrl`, not
-  `url` or `httpUrl`, and does not include placeholder OAuth credentials.
-- **Tools are missing:** Refresh the installed MCP server after changing a grant
-  or entitlement.
-- **A write requires approval:** This is expected. Approve the action only after
-  reviewing the proposed change.
+| What you see | What to do |
+| --- | --- |
+| `mcp_grant_required` or no tools | Save a dealership on **MCP** in Hrizn, then authenticate again. |
+| OAuth page, then still no tools | Confirm the grant is saved for the **same** Hrizn user you signed in as. |
+| Antigravity has no Authenticate button | Confirm `mcp_config.json` uses `serverUrl` and has no placeholder client id or API key. |
+| Gemini CLI does not list the extension | Re-run `gemini extensions install Horizn-Cloud/hrizn-antigravity-plugin`. Gallery listing can take a day after the GitHub topic is added. |
+| Market or social writes denied | Those need **Unlimited** on the granted rooftop. Reads still work on Teams+ with API Access. |
+| A write asks for approval | Approve only after you review the proposed change. |
+
+Need a human? [hrizn.io/support](https://hrizn.io/support)
+
+---
 
 ## License
 

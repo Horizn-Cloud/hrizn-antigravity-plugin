@@ -1,7 +1,10 @@
 {
   "mcpServers": {
     "hrizn": {
-      "serverUrl": "https://mcp.app.hrizn.io/mcp"
+      "serverUrl": "https://mcp.app.hrizn.io/mcp",
+      "oauth": {
+        "enabled": true
+      }
     }
   }
 }
