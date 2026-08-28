@@ -9,8 +9,9 @@ social posts, and local market pricing.
 
 **MCP URL:** `https://mcp.app.hrizn.io/mcp`
 
-You do not need an API key. Hrizn uses OAuth and supports Dynamic Client
-Registration (DCR), so Antigravity can register and authenticate automatically.
+You do not need an API key. Hrizn uses OAuth. Native Antigravity prefers a
+Client ID Metadata Document (CIMD); Dynamic Client Registration (DCR) remains
+available if the client registers locally.
 
 ---
 
@@ -101,7 +102,8 @@ under Installed MCP Servers, and click **Authenticate**.
 
 Hrizn's plugin declares only the remote `serverUrl`; no client ID, secret, API
 key, or token is bundled in this repository. Antigravity discovers Hrizn's OAuth
-metadata and registers its local client through DCR.
+metadata on the MCP host. CIMD is preferred; DCR still works if the client
+registers a local public client.
 
 ---
 
